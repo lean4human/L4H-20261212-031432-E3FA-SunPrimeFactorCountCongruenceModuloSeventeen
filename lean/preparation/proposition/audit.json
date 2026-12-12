@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Substitution of the exact threshold satisfies the hypothesis by equality. The binder also admits nonintegral upper limits above it.",
+      "clause": "universal-real-cutoff",
+      "conclusion": "For each upper limit that meets the threshold, the consequent is the conjectured strict excess of the cardinality over the real uniform share.",
+      "definitions": "The decimal digits in the Lean threshold agree with the value assigned to seventeen in the paper. The type annotation interprets this threshold as a real.",
+      "dependencies": "The outer binder and its hypothesis require Mathlib’s real numbers and their ordinary order and numeral notation.",
+      "hypotheses": "The weak order on the hypothesis includes the stated threshold exactly. There are no additional assumptions on the upper limit.",
+      "nonvacuity": "The cutoff itself supplies a real at which the implication has a true antecedent, and every higher real also supplies such an instance.",
+      "quantifiers": "The initial binder ranges over all real upper limits, and the implication restates Sun’s phrase “for all” at or above the cutoff.",
+      "scope_and_credit": "The cutoff is fixed by Sun for modulus seventeen in Conjecture One dot Two. The leading question in the manuscript expresses that same universal proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has zero prime factors and is tested as a candidate in the interval. Its difference from its factor count is one, so it fails the divisibility test.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The prime factor count enters the divisibility test through its integer cast, preserving its numerical value and allowing subtraction in the integers.",
+      "definitions": "The arithmetic function counts repeated prime factors separately, matching uppercase Omega in the abstract. The empty factorization yields zero at one.",
+      "dependencies": "The definition uses Mathlib’s arithmetic function for the total count of prime factors, together with its standard cast from natural to integer values.",
+      "hypotheses": "The interval starts at one, so the prime factor count is applied to positive integers throughout the target.",
+      "nonvacuity": "The interval contains both one and positive integers with nonempty prime factorizations at every admissible upper limit.",
+      "quantifiers": "The definition of uppercase Omega applies to every positive integer evaluated by the filter, including the first integer in the interval.",
+      "scope_and_credit": "The definition follows Sun’s abstract on page one. The manuscript makes the empty factorization convention explicit at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint is one. The upper endpoint includes the limit itself when it is an integer and includes the floor when the limit is nonintegral.",
+      "clause": "positive-integer-count",
+      "conclusion": "The number of elements of the filtered interval is the cardinality appearing on the left of Sun’s displayed inequality.",
+      "definitions": "The inclusive finite interval from one to the natural floor represents exactly the positive integers bounded by the real upper limit.",
+      "dependencies": "The correspondence uses Mathlib’s finite interval on the natural numbers, natural floor on the reals, filter, and finite set cardinality.",
+      "hypotheses": "The real cutoff is positive, so the natural floor agrees with the ordinary nonnegative integer floor used for this enumeration.",
+      "nonvacuity": "At the cutoff the natural floor equals the cutoff itself, so the counting interval already contains every positive integer at or below that integer.",
+      "quantifiers": "For each admissible real limit, the finite interval enumerates every positive integer at or below that upper limit.",
+      "scope_and_credit": "The counted set specializes the positive integers of Sun’s page eight formula. The manuscript uses a different bound variable for the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisibility test uses integer subtraction for all candidates. At one the difference is one and the predicate is false.",
+      "clause": "integer-congruence",
+      "conclusion": "The filtered set contains precisely the candidates congruent to their prime factor count modulo seventeen.",
+      "definitions": "An integer is eligible exactly when seventeen divides its difference from its multiplicity-counted prime factor total, as in the displayed set.",
+      "dependencies": "Mathlib’s integer ring supplies subtraction, casts of the natural numbers, and integer divisibility for the predicate.",
+      "hypotheses": "The modulus is the fixed integer seventeen. Both the candidate and its prime factor count are cast before the difference is formed.",
+      "nonvacuity": "Twenty has three prime factors counted with multiplicity, so its difference is seventeen. The candidate one gives a difference of one and is excluded.",
+      "quantifiers": "The filter applies the same divisibility predicate to each candidate integer in the bounded interval for every admissible upper limit.",
+      "scope_and_credit": "The predicate is the specialization at seventeen of the condition printed in Sun’s conjecture. No auxiliary factorization property is imposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the count with the baseline fails the strict comparison. At nonintegral limits only the counting interval uses a floor.",
+      "clause": "strict-real-comparison",
+      "conclusion": "The Lean less-than comparison places the uniform baseline first, which expresses exactly that the count is strictly greater than the baseline.",
+      "definitions": "The finite set cardinality is cast to the reals and the comparison uses the actual real upper limit divided by seventeen.",
+      "dependencies": "The comparison uses real division, strict real order and the standard natural-to-real cast of the finite set cardinality.",
+      "hypotheses": "The comparison is taken with fixed positive denominator seventeen under the stated weak cutoff hypothesis.",
+      "nonvacuity": "The antecedent admits both the cutoff and larger real inputs, and both sides of the comparison are determined for every such input.",
+      "quantifiers": "The strict comparison is asserted for each real upper limit that satisfies the lower threshold in the outer binder.",
+      "scope_and_credit": "Sun’s greater-than branch includes modulus seventeen. The strict direction remains the one in his original conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "001f5475436fbb067a1d49313655a8e1037320b953944bb8126652597c499ad2",
+  "repository": "lean4human/L4H-20261212-031432-E3FA-SunPrimeFactorCountCongruenceModuloSeventeen",
+  "reviewer_operation": "site-review-lgo_xq120sVuhcqxms3EEF0exQMyxw2WilCQw7RNL_0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The thirteenth version defines uppercase Omega in the abstract on page one. On page eight, Sun includes seventeen among the moduli in the greater-than branch of Conjecture One dot Two and specifies its own cutoff. The frozen proposition accounts for the universal real upper limit, the inclusive cutoff, the positive integer counting set, multiplicities, the integer congruence, and the strict comparison with the real upper limit divided by seventeen. The remaining modulus entries and the sign question in Remark One dot Seven have their own source coordinates.",
+  "source_digest": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a",
+  "target_id": "proposition"
+}

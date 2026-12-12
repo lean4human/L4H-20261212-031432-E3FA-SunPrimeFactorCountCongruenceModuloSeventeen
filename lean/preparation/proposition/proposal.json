@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following inequality hold for every real number $x\\ge 50\\,147\\,927$?",
+      "id": "universal-real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (50147927 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, let $\\Omega(k)$ be its total number of prime factors counted with multiplicity. Set $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}",
+      "id": "positive-integer-count",
+      "lean_fragment": "Finset.Icc (1 : ℕ) ⌊x⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))",
+      "id": "integer-congruence",
+      "lean_fragment": "fun k => (17 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+      "id": "strict-real-comparison",
+      "lean_fragment": "x / 17 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun k => (17 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d9bd8bafb64c6201328c3447c9d2327431244d5",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses a finite count of positive integers, counts prime factors with multiplicity, and compares the result with one seventeenth of the real upper limit at and above the stated cutoff.",
+      "credit": "Zhi-Wei Sun proposed the modulus seventeen case in Conjecture One dot Two of On a Pair of Zeta Functions. The cited version is his thirteenth arXiv version from October two thousand sixteen.",
+      "motivation": "Sun asked whether positive integers congruent to their total prime factor count occur more often than the uniform share for a fixed modulus. His computations led him to specify a cutoff for modulus seventeen.",
+      "statement": "Does the following inequality hold for every real number $x\\ge 50\\,147\\,927$?\n\n$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+      "title": "Sun’s conjecture on counting integers congruent to their prime factor count modulo seventeen"
+    },
+    "zh": {
+      "contribution": "形式化陈述从原文门槛起对每个实数上界取有限计数。素因子按重数计，再比较满足同余条件的正整数个数与实数上界的十七分之一。",
+      "credit": "模数十七的情形由孙智伟在《一对泽塔函数》的猜想一点二中提出。引文采用作者二〇一六年十月发布的第十三版。",
+      "motivation": "孙智伟考察正整数与其素因子总数在给定模数下同余时，计数是否高于均匀分配的份额。他根据计算为模数十七的情形给出了一个门槛。",
+      "statement": "对每个实数 $x\\ge 50\\,147\\,927$，下列不等式是否成立？\n\n$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+      "title": "孙智伟关于整数与素因子总数模十七同余的计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031432-E3FA-SunPrimeFactorCountCongruenceModuloSeventeen",
+  "review_scope": {
+    "boundary_cases": "The stated cutoff is included. Integers at the upper endpoint are included. The empty prime factorization of one has count zero.",
+    "correspondence": {
+      "conclusion": "The number of eligible positive integers is strictly greater than one seventeenth of the actual real upper limit.",
+      "correspondence": "The natural floor sets the upper endpoint of the finite set, the filter tests integer divisibility, and the resulting cardinality is cast to the reals for comparison.",
+      "definitions": "The uppercase Omega in the paper counts all prime factors with multiplicity. The finite count uses the positive integers up to the real upper limit.",
+      "hypotheses": "The real upper limit is at least the stated cutoff, including equality. The modulus is fixed at seventeen throughout the statement.",
+      "reviewer": "site-review-lgo_xq120sVuhcqxms3EEF0exQMyxw2WilCQw7RNL_0",
+      "scope": "The audited statement covers the complete modulus seventeen entry of Sun’s conjecture, with its own fixed cutoff and the greater-than direction.",
+      "source_statement": "Page eight of the fixed thirteenth version lists modulus seventeen and assigns it the cutoff fifty million one hundred forty-seven thousand nine hundred twenty-seven."
+    },
+    "dependencies": "The target uses Mathlib’s natural floor, finite intervals and cardinality, arithmetic function for counting prime factors with multiplicity, and standard integer divisibility and real arithmetic.",
+    "domains": "The upper limit is real, the counted integer ranges over positive naturals, the subtraction and divisibility are in the integers, and the final inequality is in the reals.",
+    "nonvacuity": "The cutoff itself and every larger real number satisfy the hypothesis. The finite set on which the divisibility predicate is evaluated contains positive integers.",
+    "preparer": "site-publication-6d9bd8bafb64c6201328c3447c9d2327431244d5",
+    "reviewer": "site-review-lgo_xq120sVuhcqxms3EEF0exQMyxw2WilCQw7RNL_0",
+    "source_sha256": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a",
+    "target_digest": "87a4030376abf5bcdc03b1dcd927e9d6e4366347618995241b02e0aa21d2310b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two, the case of modulus seventeen and its stated cutoff.\n手稿第八页，猜想一点二中模数十七的情形及其门槛。",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the modulus seventeen inequality and its cutoff based on computations. The conjecture paragraph leaves the upper endpoint of the computations unspecified.\n孙智伟依据计算提出模数十七的不等式并给出门槛。原文猜想段落未列出计算核查上限。",
+    "revision": "6d9bd8bafb64c6201328c3447c9d2327431244d5",
+    "sha256": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a"
+  },
+  "source_digest": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a",
+  "sources": {
+    "README.md": {
+      "sha256": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (50147927 : ℝ) ≤ x →\n    x / 17 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun k => (17 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "87a4030376abf5bcdc03b1dcd927e9d6e4366347618995241b02e0aa21d2310b"
+  },
+  "target_id": "proposition"
+}
