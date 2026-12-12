@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following inequality hold for every real number $x\\ge 50\\,147\\,927$?",
+      "id": "universal-real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (50147927 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, let $\\Omega(k)$ be its total number of prime factors counted with multiplicity. Set $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}",
+      "id": "positive-integer-count",
+      "lean_fragment": "Finset.Icc (1 : ℕ) ⌊x⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))",
+      "id": "integer-congruence",
+      "lean_fragment": "fun (k : ℕ) => (17 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+      "id": "strict-real-comparison",
+      "lean_fragment": "x / 17 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun (k : ℕ) => (17 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86a65d12dbbb17518e4b632811c2043d6c64b91b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses a finite interval for the positive integers up to the real cutoff, tests divisibility of their integer differences, and compares the resulting count with the real quotient by seventeen.",
+      "credit": "Zhi-Wei Sun proposed the inequality and its cutoff in Conjecture One dot Two of On a Pair of Zeta Functions. The author’s thirteenth arXiv version gives the computational motivation and the starting point.",
+      "motivation": "Sun asks whether the count of positive integers congruent to their total prime factor counts modulo seventeen stays strictly above the uniform share for every real cutoff starting at his stated threshold.",
+      "statement": "Does the following inequality hold for every real number $x\\ge 50\\,147\\,927$?\n\n$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+      "title": "Sun’s conjecture on counting integers congruent to their prime factor count modulo seventeen"
+    },
+    "zh": {
+      "contribution": "形式化陈述以有限区间表示不超过实数截点的正整数，在整数中判断差值的整除性，再把计数和截点的十七分之一作严格比较。",
+      "credit": "孙智伟在《一对泽塔函数》作者第十三版的猜想一点二提出该不等式及其门槛。猜想段落交代了计算动机，并给出相应起点。",
+      "motivation": "孙智伟询问从给定门槛起，对每个实数截点，与其素因子总数模十七同余的正整数个数是否一直严格高于均匀分配的份额。",
+      "statement": "对每个实数 $x\\ge 50\\,147\\,927$，下列不等式是否成立？\n\n$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+      "title": "孙智伟关于整数与素因子总数模十七同余的计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031432-E3FA-SunPrimeFactorCountCongruenceModuloSeventeen",
+  "review_scope": {
+    "boundary_cases": "The threshold and the upper integer endpoint are included. For fractional cutoffs the interval ends at the greatest integer below the cutoff. The quotient uses the original real numerator. One has zero factors and fails the divisibility filter.",
+    "correspondence": {
+      "conclusion": "The cardinality of that set, compared as a real number, strictly exceeds the real cutoff divided by seventeen.",
+      "correspondence": "Natural floor gives the upper end of the finite interval. Natural-number inputs supply the factor counts, integer coercions preserve subtraction, and the real cardinality comparison expresses the displayed inequality.",
+      "definitions": "Capital Omega counts every prime factor with multiplicity on the positive integers. The factorization of one is empty. Mathlib supplies the natural-number factor count used by the filter.",
+      "hypotheses": "The cutoff is an arbitrary real number at least the listed threshold. Each candidate is a positive integer at most the cutoff. Membership in the counted set requires seventeen to divide the integer difference.",
+      "reviewer": "site-review-47-sE5GTKZV6Z3HSvkODCG-h083gaLwpJSGvTF2H4qI",
+      "scope": "The selected statement is the complete modulus seventeen case of Sun’s conjecture with its explicitly stated threshold.",
+      "source_statement": "Page eight of the author’s thirteenth arXiv version lists modulus seventeen in Conjecture One dot Two and gives its cutoff as fifty million one hundred forty-seven thousand nine hundred twenty-seven."
+    },
+    "dependencies": "Mathlib supplies natural floor, closed finite intervals, prime factor count, integer divisibility and natural-to-real casts. The target uses these definitions to state the conjecture.",
+    "domains": "The threshold variable and the quotient are real. Candidate indices and factor counts are natural numbers, while the difference and divisibility test are in the integers.",
+    "nonvacuity": "The cutoff itself is an admissible real value, and each admissible cutoff admits a nonempty candidate interval beginning at one. The conjecture requires a strict inequality for every such cutoff.",
+    "preparer": "site-publication-86a65d12dbbb17518e4b632811c2043d6c64b91b",
+    "reviewer": "site-review-47-sE5GTKZV6Z3HSvkODCG-h083gaLwpJSGvTF2H4qI",
+    "source_sha256": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a",
+    "target_digest": "3ab10cb1ef3a00109d375da7297d105c1b1b1f04b81f17b4e67fc7b13143d7e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two, the case of modulus seventeen and its stated cutoff.\n手稿第八页，猜想一点二中模数十七的情形及其门槛。",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the modulus seventeen inequality and its cutoff based on computations. The conjecture paragraph leaves the upper endpoint of the computations unspecified.\n孙智伟依据计算提出模数十七的不等式并给出门槛。原文猜想段落未列出计算核查上限。",
+    "revision": "86a65d12dbbb17518e4b632811c2043d6c64b91b",
+    "sha256": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a"
+  },
+  "source_digest": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a",
+  "sources": {
+    "README.md": {
+      "sha256": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (50147927 : ℝ) ≤ x →\n    x / 17 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun (k : ℕ) => (17 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "3ab10cb1ef3a00109d375da7297d105c1b1b1f04b81f17b4e67fc7b13143d7e2"
+  },
+  "target_id": "proposition"
+}
