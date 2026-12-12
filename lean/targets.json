@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031432-E3FA-SunPrimeFactorCountCongruenceModuloSeventeen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following inequality hold for every real number $x\\ge 50\\,147\\,927$?\n\n$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+          "title": "Sun’s conjecture on counting integers congruent to their prime factor count modulo seventeen",
+          "value": "The conjecture asks whether the congruence between a positive integer and its total prime factor count yields a persistent excess over the uniform share modulo seventeen from the stated cutoff onward."
+        },
+        "zh": {
+          "statement": "对每个实数 $x\\ge 50\\,147\\,927$，下列不等式是否成立？\n\n$$\n\\#\\{\\,k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 17\\mid(k-\\Omega(k))\\,\\}>\\frac{x}{17}.\n$$",
+          "title": "孙智伟关于整数与素因子总数模十七同余的计数猜想",
+          "value": "本题检验正整数与其素因子总数在模十七下同余的计数，是否从原文给定门槛起一直严格高于均匀分配的基准。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight, Conjecture One dot Two, the case of modulus seventeen and its stated cutoff.\n手稿第八页，猜想一点二中模数十七的情形及其门槛。",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed the modulus seventeen inequality and its cutoff based on computations. The conjecture paragraph leaves the upper endpoint of the computations unspecified.\n孙智伟依据计算提出模数十七的不等式并给出门槛。原文猜想段落未列出计算核查上限。",
+        "revision": "6d9bd8bafb64c6201328c3447c9d2327431244d5",
+        "sha256": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a"
+      },
+      "state": "preparing",
+      "target_digest": "87a4030376abf5bcdc03b1dcd927e9d6e4366347618995241b02e0aa21d2310b"
+    }
+  }
 }
