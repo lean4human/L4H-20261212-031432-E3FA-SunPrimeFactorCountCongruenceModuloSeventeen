@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the threshold the premise holds by equality. Fractional cutoffs above that endpoint also retain their real values in the quotient.",
+      "clause": "universal-real-cutoff",
+      "conclusion": "For each cutoff in the specified real ray, the consequent compares the cardinality and the real quotient by a strict inequality.",
+      "definitions": "The real annotation on the variable and on the threshold numeral fixes the real order in the premise.",
+      "dependencies": "Lean’s real type and order interpret the inequality, and the explicit annotation interprets the threshold numeral as real.",
+      "hypotheses": "The implication starts at the stated cutoff of 50,147,927. The weak order includes precisely the original lower endpoint.",
+      "nonvacuity": "The stated threshold belongs to the ray, so the premise is satisfiable and the universal obligation tests at least that endpoint.",
+      "quantifiers": "The outer universal quantifier ranges over all real cutoffs, matching the author’s assertion for all cutoffs from the stated threshold.",
+      "scope_and_credit": "Sun supplied the modulus seventeen threshold on page eight. This clause keeps his fixed ray of real cutoffs in that case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the empty decomposition gives zero. Each repeated prime contributes once per occurrence to the total factor count.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The filter uses the total number of prime factors to form the integer difference that decides whether a candidate contributes.",
+      "definitions": "ArithmeticFunction.cardFactors counts the prime factor list with repetitions. Its value at one is zero because that list is empty.",
+      "dependencies": "Mathlib’s ArithmeticFunction.cardFactors takes a natural argument. Its result is embedded into the integers for subtraction.",
+      "hypotheses": "The natural-number lambda binder matches the positive finite interval. The cast of the factor count occurs after applying the function.",
+      "nonvacuity": "Every positive integer in the interval has a defined factor count, including one and integers with repeated prime factors.",
+      "quantifiers": "The factor count is evaluated separately for each natural-number candidate from the finite interval of positive integers.",
+      "scope_and_credit": "Sun defines capital Omega with multiplicity on page one and uses that function in Conjecture One dot Two on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower candidate endpoint is one. An integer cutoff includes itself, and a fractional cutoff includes candidates up to its floor.",
+      "clause": "positive-integer-count",
+      "conclusion": "Filtering the finite interval and taking its cardinality counts exactly the positive integer members satisfying the divisibility predicate.",
+      "definitions": "The closed interval starts at one and ends at the natural floor, which equals the greatest integer at most an admissible cutoff.",
+      "dependencies": "Mathlib provides the finite closed interval on naturals, the natural floor of a real and the cardinality of the filtered interval.",
+      "hypotheses": "The positive threshold ensures that natural floor agrees with ordinary integer floor and that the interval contains its lower endpoint.",
+      "nonvacuity": "Every admissible cutoff exceeds one, so the finite interval supplies its lower endpoint as a candidate for the divisibility test.",
+      "quantifiers": "For any admissible real cutoff, the finite interval ranges over every positive integer at most that cutoff, with one member for each.",
+      "scope_and_credit": "The interval formalizes the positive-integer count under Sun’s inequality for the modulus seventeen case on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer divisibility predicate accepts a zero difference. At one the difference is one, which fails the test.",
+      "clause": "integer-congruence",
+      "conclusion": "A candidate enters the count exactly when seventeen divides the integer difference between it and its total prime factor count.",
+      "definitions": "The candidate and its factor count are both embedded into the integers before subtraction. Integer divisibility expresses their congruence.",
+      "dependencies": "The two casts place subtraction and divisibility in the integers. The explicit binder gives the factor-count function a natural argument.",
+      "hypotheses": "The lambda parameter is natural, and the positive closed interval restricts which candidates reach the integer divisibility test.",
+      "nonvacuity": "The predicate determines membership for every candidate. In particular, one lies in the interval and the filter excludes it.",
+      "quantifiers": "The filter checks each candidate individually by relating that integer to its own prime factor count modulo seventeen.",
+      "scope_and_credit": "Conjecture One dot Two supplies the divisibility condition on page eight, with seventeen fixed by the selected case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality between the count and the quotient fails the bound. The strict comparison applies at the threshold and at fractional cutoffs.",
+      "clause": "strict-real-comparison",
+      "conclusion": "Lean places the quotient on the left of strict less-than, expressing the strict greater-than of the count in Sun’s display.",
+      "definitions": "The cardinality is cast to a real number, and division is taken in the reals because the cutoff has real type.",
+      "dependencies": "The order and division are real operations. The coercion sends the exact finite cardinality to its corresponding real value.",
+      "hypotheses": "The comparison is the consequent of the inclusive threshold implication. Division uses the original real cutoff as numerator.",
+      "nonvacuity": "The cardinality and real quotient exist for every admissible cutoff, so the comparison poses a concrete condition even at the threshold.",
+      "quantifiers": "For every cutoff satisfying the threshold, one filtered finite cardinality is compared with that cutoff’s real quotient.",
+      "scope_and_credit": "The strict lower bound is Sun’s claim for modulus seventeen in Conjecture One dot Two, including the stated threshold.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01e9df6261651593299ec58075d3c8f6e059fd7951f6d7c36d0e292c89b83747",
+  "repository": "lean4human/L4H-20261212-031432-E3FA-SunPrimeFactorCountCongruenceModuloSeventeen",
+  "reviewer_operation": "site-review-47-sE5GTKZV6Z3HSvkODCG-h083gaLwpJSGvTF2H4qI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author’s thirteenth arXiv version identifies modulus seventeen and the starting value on page eight of Conjecture One dot Two. The five clauses cover the inclusive real threshold, candidate range, prime-factor multiplicity and its value at one, divisibility in the integers, and the strict comparison against the real quotient. The correspondence holds on the full real ray of this specified case, with the original cutoff used in the quotient in Sun’s inequality.",
+  "source_digest": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a",
+  "target_id": "proposition"
+}
