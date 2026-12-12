@@ -24,6 +24,30 @@
           "value": "本题检验正整数与其素因子总数在模十七下同余的计数，是否从原文给定门槛起一直严格高于均匀分配的基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold and the upper integer endpoint are included. For fractional cutoffs the interval ends at the greatest integer below the cutoff. The quotient uses the original real numerator. One has zero factors and fails the divisibility filter.",
+        "correspondence": {
+          "conclusion": "The cardinality of that set, compared as a real number, strictly exceeds the real cutoff divided by seventeen.",
+          "correspondence": "Natural floor gives the upper end of the finite interval. Natural-number inputs supply the factor counts, integer coercions preserve subtraction, and the real cardinality comparison expresses the displayed inequality.",
+          "definitions": "Capital Omega counts every prime factor with multiplicity on the positive integers. The factorization of one is empty. Mathlib supplies the natural-number factor count used by the filter.",
+          "hypotheses": "The cutoff is an arbitrary real number at least the listed threshold. Each candidate is a positive integer at most the cutoff. Membership in the counted set requires seventeen to divide the integer difference.",
+          "reviewer": "site-review-47-sE5GTKZV6Z3HSvkODCG-h083gaLwpJSGvTF2H4qI",
+          "scope": "The selected statement is the complete modulus seventeen case of Sun’s conjecture with its explicitly stated threshold.",
+          "source_statement": "Page eight of the author’s thirteenth arXiv version lists modulus seventeen in Conjecture One dot Two and gives its cutoff as fifty million one hundred forty-seven thousand nine hundred twenty-seven."
+        },
+        "dependencies": "Mathlib supplies natural floor, closed finite intervals, prime factor count, integer divisibility and natural-to-real casts. The target uses these definitions to state the conjecture.",
+        "domains": "The threshold variable and the quotient are real. Candidate indices and factor counts are natural numbers, while the difference and divisibility test are in the integers.",
+        "evidence": {
+          "audit_sha256": "f4cd2c925e14bde189a3069a398470a42e6c4efa814880b8b2641a64dee239c0",
+          "owner_pull_request": 2,
+          "proposal_sha256": "01e9df6261651593299ec58075d3c8f6e059fd7951f6d7c36d0e292c89b83747"
+        },
+        "nonvacuity": "The cutoff itself is an admissible real value, and each admissible cutoff admits a nonempty candidate interval beginning at one. The conjecture requires a strict inequality for every such cutoff.",
+        "preparer": "site-publication-86a65d12dbbb17518e4b632811c2043d6c64b91b",
+        "reviewer": "site-review-47-sE5GTKZV6Z3HSvkODCG-h083gaLwpJSGvTF2H4qI",
+        "source_sha256": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a",
+        "target_digest": "3ab10cb1ef3a00109d375da7297d105c1b1b1f04b81f17b4e67fc7b13143d7e2"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "86a65d12dbbb17518e4b632811c2043d6c64b91b",
         "sha256": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ab10cb1ef3a00109d375da7297d105c1b1b1f04b81f17b4e67fc7b13143d7e2"
     }
   }
