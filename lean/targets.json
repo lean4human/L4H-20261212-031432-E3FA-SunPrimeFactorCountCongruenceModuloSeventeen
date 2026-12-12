@@ -31,11 +31,11 @@
         "locator": "Page eight, Conjecture One dot Two, the case of modulus seventeen and its stated cutoff.\n手稿第八页，猜想一点二中模数十七的情形及其门槛。",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun proposed the modulus seventeen inequality and its cutoff based on computations. The conjecture paragraph leaves the upper endpoint of the computations unspecified.\n孙智伟依据计算提出模数十七的不等式并给出门槛。原文猜想段落未列出计算核查上限。",
-        "revision": "6d9bd8bafb64c6201328c3447c9d2327431244d5",
-        "sha256": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a"
+        "revision": "86a65d12dbbb17518e4b632811c2043d6c64b91b",
+        "sha256": "06a1d8211ffc71be8127620b68cb33e5940a18a0c87d925bd9ffb1e18610dc4a"
       },
       "state": "preparing",
-      "target_digest": "87a4030376abf5bcdc03b1dcd927e9d6e4366347618995241b02e0aa21d2310b"
+      "target_digest": "3ab10cb1ef3a00109d375da7297d105c1b1b1f04b81f17b4e67fc7b13143d7e2"
     }
   }
 }
