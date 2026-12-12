@@ -24,6 +24,30 @@
           "value": "本题检验正整数与其素因子总数在模十七下同余的计数，是否从原文给定门槛起一直严格高于均匀分配的基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The stated cutoff is included. Integers at the upper endpoint are included. The empty prime factorization of one has count zero.",
+        "correspondence": {
+          "conclusion": "The number of eligible positive integers is strictly greater than one seventeenth of the actual real upper limit.",
+          "correspondence": "The natural floor sets the upper endpoint of the finite set, the filter tests integer divisibility, and the resulting cardinality is cast to the reals for comparison.",
+          "definitions": "The uppercase Omega in the paper counts all prime factors with multiplicity. The finite count uses the positive integers up to the real upper limit.",
+          "hypotheses": "The real upper limit is at least the stated cutoff, including equality. The modulus is fixed at seventeen throughout the statement.",
+          "reviewer": "site-review-lgo_xq120sVuhcqxms3EEF0exQMyxw2WilCQw7RNL_0",
+          "scope": "The audited statement covers the complete modulus seventeen entry of Sun’s conjecture, with its own fixed cutoff and the greater-than direction.",
+          "source_statement": "Page eight of the fixed thirteenth version lists modulus seventeen and assigns it the cutoff fifty million one hundred forty-seven thousand nine hundred twenty-seven."
+        },
+        "dependencies": "The target uses Mathlib’s natural floor, finite intervals and cardinality, arithmetic function for counting prime factors with multiplicity, and standard integer divisibility and real arithmetic.",
+        "domains": "The upper limit is real, the counted integer ranges over positive naturals, the subtraction and divisibility are in the integers, and the final inequality is in the reals.",
+        "evidence": {
+          "audit_sha256": "5cafd67692e9a7fdbfce6dee815c8ef29a466d148ede621236b94cfbd3e0de1e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "001f5475436fbb067a1d49313655a8e1037320b953944bb8126652597c499ad2"
+        },
+        "nonvacuity": "The cutoff itself and every larger real number satisfy the hypothesis. The finite set on which the divisibility predicate is evaluated contains positive integers.",
+        "preparer": "site-publication-6d9bd8bafb64c6201328c3447c9d2327431244d5",
+        "reviewer": "site-review-lgo_xq120sVuhcqxms3EEF0exQMyxw2WilCQw7RNL_0",
+        "source_sha256": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a",
+        "target_digest": "87a4030376abf5bcdc03b1dcd927e9d6e4366347618995241b02e0aa21d2310b"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "6d9bd8bafb64c6201328c3447c9d2327431244d5",
         "sha256": "f4c409c8e86428a08e12ddaab71ba0f650dcf3868df3e5c51b24cb9b8833b33a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87a4030376abf5bcdc03b1dcd927e9d6e4366347618995241b02e0aa21d2310b"
     }
   }
